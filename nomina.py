@@ -56,9 +56,6 @@ class Calculo:
 while True:
     nombre = validar_texto("Ingrese el nombre del Empleado: ")
     cargo = validar_texto("Ingrese el cargo del Empleado: ")
-    sueldo = ingresar_decimal("Ingrese el sueldo del Empleado: ", 0.01)
-    bono = ingresar_decimal("Ingrese el valor del BONO del Empleado: ", 0)
-    anticipo = ingresar_decimal("Ingrese el valor del Anticipo del Empleado: ", 0)
 
     #ciclo while Validación de la cédula ecuatoriana
     while True:
@@ -66,23 +63,25 @@ while True:
         cedula = input("Ingrese el número de cédula sin guion: ")
         if len(cedula) == 10 and cedula.isdigit():
             provincia = int(cedula[:2])
+            #validacion de los digitos de provincia
             if provincia >= 1 and provincia <= 24:
+                #validacion del tercer digito
                 tercer_digito = int (cedula[2])
                 if tercer_digito <= 6 :
-                    coeficientes = [2, 1, 2, 1, 2, 1, 2, 1, 2]
+                    coeficientes = [2, 1, 2, 1, 2, 1, 2, 1, 2]        # lista de coeficientes para multiplicar
                     suma = 0
+                     #validacion del digito verificador
                     for i in range(9):
-                        digito = int(cedula[i])
-                        resultado = digito * coeficientes[i]
+                        resultado = int(cedula[i]) * coeficientes[i]  # multiplica cada dígito por su coeficiente.
                         if resultado > 9:
                             resultado = resultado - 9
-                        suma = suma + resultado
-                    residuo = suma % 10
+                        suma = suma + resultado                       # Acumula los resultados
+                    residuo = suma % 10                               # obtiene el residuo de dividir la suma para 10
                     if residuo == 0:
                         digito_verificador = 0
                     else:
                         digito_verificador = 10 - residuo
-                    if digito_verificador == int(cedula[9]):
+                    if digito_verificador == int(cedula[9]):        # se compara que el digito verificador sea igual al decimo digito de la cxedula
                         print("Cédula válida")
                         break
                     else:
@@ -102,22 +101,20 @@ while True:
         else:
             print("Ingrese correctamente la cédula")
 
+    sueldo = ingresar_decimal("Ingrese el sueldo del Empleado: ", 0.01)
+    bono = ingresar_decimal("Ingrese el valor del BONO del Empleado: ", 0)
+    anticipo = ingresar_decimal("Ingrese el valor del Anticipo del Empleado: ", 0)
+
     # #ciclo while Validación de la cantidad de horas extras
     while True:
         try:
             horas = int(input("Ingrese la cantidad de H.extras: "))
-            if horas <= 0 or horas > 60 :
-                print("Las horas extras no deben ser mayores a 60")
+            if horas < 0 or horas > 60 :
+                print("Las horas extras deben estar entre 0 y 60 ")
             else:
                 break
         except ValueError:
          print("Las horas extras deben ser un número entero")
-
-    # # Mostrar los datos personales del empleado
-    print(f"Los datos del empleado son: ")
-    print(f"Nombres : {nombre}")
-    print(f"Cedula : {cedula}")
-    print(f"Cargo : {cargo}")
 
     # # Crear el objeto empleado a partir de la clase Calculo
     empleado = Calculo(sueldo,horas,bono, anticipo)
@@ -127,18 +124,28 @@ while True:
     total_descuentos = empleado.descuentos()
     sueldo_neto = empleado.sueldo_neto()
 
-    # # Mostrar los resultados de los cálculos contables
+    # Mostrar los datos personales del empleado por consola
+    print("\n")
+    print("=" * 40)
+    print("             ROL DE PAGOS")
+    print("=" * 40)
+    print(f"Los datos del empleado son: ")
+    print(f"Nombres : {nombre}")
+    print(f"Cedula : {cedula}")
+    print(f"Cargo : {cargo}")
+
+    # Mostrar los resultados de los cálculos contables
+    print("")
     print(f"Los datos contables son: ")
     print(f"Total Ingresos: ${total_ingresos:.2f}")
     print(f"Total Descuentos: ${total_descuentos:.2f}")
 
-    # # Clasificar el sueldo neto según el rango establecido
-    # se imprime elvalor que el emleado debe recibir
+    # Clasificar el sueldo neto según el rango establecido
+    # se imprime elvalor que el empleado debe recibir
     if sueldo_neto is None:
         print("No se puede calcular el pago.")
     else:
         print(f"LIQUIDO A RECIBIR: ${sueldo_neto:.2f}")
-
         if sueldo_neto <= 500:
             print("rango bajo de sueldo")
         elif  sueldo_neto >= 1000:
@@ -147,6 +154,7 @@ while True:
             print("rango medio de sueldo")
 
     # Consultar si se desea realizar un nuevo cálculo
+    print("")
     respuesta = input("¿Desea realizar un nuevo calculo? (s/n): ").lower().strip()
     if respuesta in ["s", "si", "sí"]:
         print("\nIniciando un nuevo calculo...\n")
