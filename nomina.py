@@ -31,23 +31,19 @@ class Calculo:
         valor_total_hora = self.horas * (self.sueldo / 240) * 1.5
         return valor_total_hora
 
-    def aporte_iess(self):
-        aporte_iess = self.sueldo * 0.0945
-        return aporte_iess
-
     def ingresos(self):
         total_ingresos = self.sueldo + self.bono + self.horas_extras()
         return total_ingresos
+
+    def aporte_iess(self):
+        aporte_iess = self.ingresos() * 0.0945
+        return aporte_iess
 
     def descuentos(self):
         total_descuentos = self.anticipo + self.aporte_iess()
         return total_descuentos
 
     def sueldo_neto(self):
-        if self.descuentos() > self.ingresos():
-            print("Error: Los descuentos no pueden ser mayores que los ingresos")
-            return None
-        else:
             total_recibir = self.ingresos() - self.descuentos()
             return total_recibir
 
@@ -64,10 +60,10 @@ while True:
         if len(cedula) == 10 and cedula.isdigit():
             provincia = int(cedula[:2])
             #validacion de los digitos de provincia
-            if provincia >= 1 and provincia <= 24:
+            if (provincia >= 1 and provincia <= 24) or  provincia == 30:
                 #validacion del tercer digito
                 tercer_digito = int (cedula[2])
-                if tercer_digito <= 6 :
+                if tercer_digito < 6 :
                     coeficientes = [2, 1, 2, 1, 2, 1, 2, 1, 2]        # lista de coeficientes para multiplicar
                     suma = 0
                      #validacion del digito verificador
@@ -103,7 +99,6 @@ while True:
 
     sueldo = ingresar_decimal("Ingrese el sueldo del Empleado: ", 0.01)
     bono = ingresar_decimal("Ingrese el valor del BONO del Empleado: ", 0)
-    anticipo = ingresar_decimal("Ingrese el valor del Anticipo del Empleado: ", 0)
 
     # #ciclo while Validación de la cantidad de horas extras
     while True:
@@ -116,13 +111,26 @@ while True:
         except ValueError:
          print("Las horas extras deben ser un número entero")
 
-    # # Crear el objeto empleado a partir de la clase Calculo
-    empleado = Calculo(sueldo,horas,bono, anticipo)
+    # Crear el objeto empleado a partir de la clase Calculo
+    empleado = Calculo(sueldo, horas, bono, 0)
+    total_ingresos = empleado.ingresos()                                 # se llama al metodo ingresos()
 
-    # # Llamar a los métodos para obtener los resultados contables
-    total_ingresos = empleado.ingresos()
-    total_descuentos = empleado.descuentos()
-    sueldo_neto = empleado.sueldo_neto()
+    # Ciclo while: Validación que el anticipo no sea mayor a los ingresos
+    while True:
+        try:
+            anticipo = float(input("Ingrese el valor del Anticipo del Empleado: "))
+            if anticipo < 0:
+                print("El anticipo no puede ser negativo")
+            elif anticipo > total_ingresos:
+                print(f"El anticipo no puede ser mayor que los ingresos ($ {total_ingresos:.2f})")
+            else:
+                break
+        except ValueError:
+            print("Ingrese un número decimal válido")
+    # Actualiza el atributo anticipo
+    empleado.anticipo = anticipo                                          
+    total_descuentos = empleado.descuentos()                              # se llama al metodo descuentos()
+    sueldo_neto = empleado.sueldo_neto()                                  # se llama al metodo suledo_neto()
 
     # Mostrar los datos personales del empleado por consola
     print("\n")
@@ -134,24 +142,22 @@ while True:
     print(f"Cedula : {cedula}")
     print(f"Cargo : {cargo}")
 
-    # Mostrar los resultados de los cálculos contables
+    #  Mostrar los resultados de los cálculos contables
     print("")
     print(f"Los datos contables son: ")
     print(f"Total Ingresos: ${total_ingresos:.2f}")
     print(f"Total Descuentos: ${total_descuentos:.2f}")
+    print(f"LIQUIDO A RECIBIR: ${sueldo_neto:.2f}")
 
-    # Clasificar el sueldo neto según el rango establecido
+    # # Clasificar el sueldo neto según el rango establecido
     # se imprime elvalor que el empleado debe recibir
-    if sueldo_neto is None:
-        print("No se puede calcular el pago.")
+
+    if sueldo_neto < 500:
+        print("rango bajo de sueldo")
+    elif  sueldo_neto <= 1000:
+        print("rango medio de sueldo")
     else:
-        print(f"LIQUIDO A RECIBIR: ${sueldo_neto:.2f}")
-        if sueldo_neto <= 500:
-            print("rango bajo de sueldo")
-        elif  sueldo_neto >= 1000:
-            print("rango alto de sueldo")
-        else:
-            print("rango medio de sueldo")
+        print("rango alto de sueldo")
 
     # Consultar si se desea realizar un nuevo cálculo
     print("")
