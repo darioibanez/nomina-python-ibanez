@@ -184,4 +184,5 @@ while True:
         print("\nIniciando un nuevo calculo...\n")
     else:
         print("Gracias por utilizar el programa. ¡Hasta pronto!")
+        input("Presione Enter para salir...")
         break
