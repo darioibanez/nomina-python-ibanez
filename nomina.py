@@ -189,6 +189,9 @@ while True:
     respuesta = input("¿Desea realizar un nuevo calculo? (s/n): ").lower().strip()
     if respuesta in ["s", "si", "sí"]:
         print("\nIniciando un nuevo calculo...\n")
+   print("==========================================")
+print("Cálculo de nómina finalizado correctamente.")
+print("==========================================")     
     else:
         print("Gracias por utilizar el programa. ¡Hasta pronto!")
         input("Presione Enter para salir...")
