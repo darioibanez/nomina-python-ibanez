@@ -1,4 +1,6 @@
 #Funcion para validar que solo se ingrese texto
+from datetime import datetime
+
 def validar_texto(mensaje):
     while True:
             texto = (input(mensaje)).strip().title()             # Elimina espacios es blanco principio y al final, convierte el texto a Titulo
@@ -141,11 +143,16 @@ while True:
     total_descuentos = empleado.descuentos()                                                 # se llama al metodo descuentos()
     sueldo_neto = empleado.sueldo_neto()                                                     # se llama al metodo sueldo_neto()
 
+    # Obtener la fecha actual
+    fecha = datetime.now().strftime("%d/%m/%Y")
+
     # Mostrar los datos personales del empleado por consola
     print("\n")
     print("=" * 40)
     print("             ROL DE PAGOS")
     print("=" * 40)
+    print(f"Fecha de calculo: {fecha}")
+    print("-" * 40)
     print(f"Los datos del empleado son: ")
     print(f"Nombres : {nombre}")
     print(f"Cedula : {cedula}")
