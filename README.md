@@ -49,9 +49,14 @@ pyinstaller --onefile --name NOMBRE_DEL_EJECUTABLE nomina.py
 - Se agregó el detalle de ingresos y descuentos en el recibo. ([3d5d2d3](https://github.com/darioibanez/nomina-python-ibanez/commit/3d5d2d3))
 - Se agregó una pausa al final para que no se cierre la ventana del ejecutable. ([d53fa6c](https://github.com/darioibanez/nomina-python-ibanez/commit/d53fa6c))
 
-## Mejoras de los colaboradores
+## Mejoras de los compañeros
 
-Al momento no se tiene paratcipacion de los compañeros, se agregará luego.
+| Colaborador | Usuario GitHub | Mejora aportada | Commit |
+|---|---|---|---|
+| Richard Cango | [@richardcango15-cloud](https://github.com/richardcango15-cloud) | Agregó la fecha de cálculo al rol de pagos usando el módulo `datetime`. | [ba1a325](https://github.com/darioibanez/nomina-python-ibanez/commit/ba1a325) |
+| Ricardo Campoverde | [@ricampoverde-cmd](https://github.com/ricampoverde-cmd) | Agregó un mensaje de confirmación al finalizar el cálculo. | [1a86926](https://github.com/darioibanez/nomina-python-ibanez/commit/1a86926) |
+
+**Nota:** El aporte del compañero Ricrado Campoverde tenía un error de indentación que impedía ejecutar el programa. El aporte del compañero funciona corre tamente.
 
 ## Capturas
 
