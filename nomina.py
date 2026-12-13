@@ -186,13 +186,30 @@ while True:
 
     # Consultar si se desea realizar un nuevo cálculo
     print("")
-    respuesta = input("¿Desea realizar un nuevo calculo? (s/n): ").lower().strip()
-    if respuesta in ["s", "si", "sí"]:
-        print("\nIniciando un nuevo calculo...\n")
-   print("==========================================")
-print("Cálculo de nómina finalizado correctamente.")
-print("==========================================")     
-    else:
-        print("Gracias por utilizar el programa. ¡Hasta pronto!")
-        input("Presione Enter para salir...")
-        break
+    while True:
+        respuesta = input("Desea realizar un nuevo calculo? (s/n): ").lower().strip()
+        if respuesta == "s":
+            print("Iniciando un nuevo calculo...")
+            break
+        elif respuesta == "n":
+            print("Calculo de nomina finalizado correctamente.")
+            print("Gracias por utilizar el programa. Hasta pronto!")
+            input("Presione Enter para salir...")
+            break
+        else:
+            print("Respuesta incorrecta. Ingrese s o n.")
+    if respuesta == "n":
+        break    
+
+    
+    #print("")
+    #respuesta = input("¿Desea realizar un nuevo calculo? (s/n): ").lower().strip()
+    #if respuesta in ["s", "si", "sí"]:
+     #   print("\nIniciando un nuevo calculo...\n")
+   #print("==========================================")
+#print("Cálculo de nómina finalizado correctamente.")
+#print("==========================================")     
+ #   else:
+  #      print("Gracias por utilizar el programa. ¡Hasta pronto!")
+   #     input("Presione Enter para salir...")
+    #    break
