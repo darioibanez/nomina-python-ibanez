@@ -1,9 +1,12 @@
 #Funcion para validar que solo se ingrese texto
 from datetime import datetime
-
+import math         # Necesario para validar que los números decimales sean finitos
 def validar_texto(mensaje):
     while True:
             texto = (input(mensaje)).strip().title()             # Elimina espacios es blanco principio y al final, convierte el texto a Titulo
+            if not texto:  # Evita que un campo vacío muestre error de "solo letras"
+              print("El campo no puede estar vacío. Intente nuevamente.")
+              continue
             if texto.replace(" ", "").isalpha():                 # comprobar que el contenido esté formado por letras isalpha()
                 return texto
             else:
@@ -14,7 +17,7 @@ def validar_decimal(mensaje, minimo):
     while True:
         try:
             valor = float(input(mensaje))
-            if valor < minimo:
+          if not math.isfinite(valor) or valor < minimo:  # Rechaza valores no finitos como inf o nan y menores al mínimo
                 print("El valor ingresado no es válido")
             else:
                 return valor
