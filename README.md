@@ -56,7 +56,7 @@ pyinstaller --onefile --name NOMBRE_DEL_EJECUTABLE nomina.py
 | Richard Cango | [@richardcango15-cloud](https://github.com/richardcango15-cloud) | Agregó la fecha de cálculo al rol de pagos usando el módulo `datetime`. | [ba1a325](https://github.com/darioibanez/nomina-python-ibanez/commit/ba1a325) |
 | Richard Campoverde | [@ricampoverde-cmd](https://github.com/ricampoverde-cmd) | Agregó un mensaje de confirmación al finalizar el cálculo. | [1a86926](https://github.com/darioibanez/nomina-python-ibanez/commit/1a86926) |
 
-**Nota:** El aporte del compañero Ricardo Campoverde tenía un error de indentación que impedía ejecutar el programa. El aporte del compañero Richard cango funciona correctamente.
+**Nota:** El aporte del compañero Richard Campoverde tenía un error de indentación que impedía ejecutar el programa. El aporte del compañero Richard cango funciona correctamente.
 
 ## Capturas
 
